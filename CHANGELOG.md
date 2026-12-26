@@ -1,3 +1,8 @@
+## 0.1.2
+
+* Removed the focus node from the button to not have any issues with flickering button messing with
+  text inputs.
+
 ## 0.1.1
 
 * Fixed incorrect constructor for the unsupported button.

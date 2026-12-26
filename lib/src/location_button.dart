@@ -426,11 +426,10 @@ class _SupportedLocationButtonState extends State<_SupportedLocationButton> {
 
   @override
   Widget build(BuildContext context) {
-    return Focus(
-      focusNode: node,
-      child: SizedBox(
-        height: widget.style.height,
-        width: widget.style.width,
+    return SizedBox(
+      height: widget.style.height,
+      width: widget.style.width,
+      child: AbsorbPointer(
         child: PlatformViewLink(
           surfaceFactory: (context, controller) {
             return AndroidViewSurface(
