@@ -281,12 +281,12 @@ class _LocationButtonState extends State<LocationButton> with RouteAware {
 
 class const _UnsupportedLocationButton({
   super.key,
-  required final int sessionHandle,
   required final LocationButtonStyle style,
+  required final int sessionHandle,
 
   required final PermissionGrantedCallback onPermissionGranted,
   required final VoidCallback? onPermissionDenied,
-  required final PermissionAskCallback? askForBroaderPermission,
+  final PermissionAskCallback? askForBroaderPermission,
 }) extends StatelessWidget {
   void onPressed() async {
     final result = askForBroaderPermission != null
@@ -351,11 +351,7 @@ class const _UnsupportedLocationButton({
           width: style.width,
           padding: style.padding,
           child: style.textType == .none
-              ? IconButton.outlined(
-                  onPressed: onPressed,
-                  icon: icon,
-                  style: buttonStyle,
-                )
+              ? IconButton(onPressed: onPressed, icon: icon, style: buttonStyle)
               : FilledButton.icon(
                   onPressed: onPressed,
                   icon: icon,
